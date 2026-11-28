@@ -10,9 +10,11 @@ import { profile } from '../data/site';
 interface Props {
   title?: string;
   description?: string;
+  base?: string;
+  noindex?: boolean;
 }
 
-const { title, description = profile.description } = Astro.props;
+const { title, description = profile.description, base = '/', noindex = false } = Astro.props;
 const pageTitle = title ? `${title} | ${profile.name}` : profile.name;
 const ogImage = await getImage({ src: avatar, width: 600, format: 'jpg' });
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -28,6 +30,7 @@ const year = new Date().getFullYear();
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content="website" />
@@ -53,11 +56,11 @@ const year = new Date().getFullYear();
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header wrap">
-      <a class="site-name" href="/">{profile.name}</a>
+      <a class="site-name" href={base}>{profile.name}</a>
       <nav aria-label="Main">
         <ul class="links">
-          <li><a href="/#projects">Projects</a></li>
-          <li><a href="/about/" aria-current={path.startsWith('/about') ? 'page' : undefined}>Resumé</a></li>
+          <li><a href={`${base}#projects`}>Projects</a></li>
+          <li><a href={`${base}about/`} aria-current={path.startsWith(`${base}about`) ? 'page' : undefined}>Resumé</a></li>
           <li>
             <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
               <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>

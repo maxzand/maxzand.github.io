@@ -1,4 +1,8 @@
 // Site-wide content. Edit this file to update your profile, experience and education.
+//
+// The site has two versions built from the same data:
+//   main  ->  /       (after leaving the PhD program)
+//   phd   ->  /phd/   (current PhD student version, hidden from search engines)
 
 export const profile = {
   name: 'Maxime Zand',
@@ -6,7 +10,6 @@ export const profile = {
   email: 'mailmaxzand@gmail.com',
   github: 'https://github.com/maxzand',
   resume: '/uploads/resume.pdf',
-  bio: 'Maxime Zand is a PhD student in Electrical Engineering at Arizona State University. His research interests include robotic planning and perception, autonomous vehicles, and machine learning applications in robotics.',
 };
 
 export const disciplines = {
@@ -18,14 +21,15 @@ export const disciplines = {
 export type Entry = {
   title: string;
   org: string;
-  asu?: boolean;
+  asu?: boolean; // shows the ASU logo
+  monogram?: string; // letters shown in the timeline tile when there's no logo
   location: string;
   start: string; // YYYY-MM-DD
   end?: string; // leave out for "Present"
   bullets?: string[];
 };
 
-export const experience: Entry[] = [
+const experiencePhd: Entry[] = [
   {
     title: 'Graduate Research Associate',
     org: 'Arizona State University',
@@ -36,6 +40,7 @@ export const experience: Entry[] = [
   {
     title: 'R&D Control Systems Engineer Co-op',
     org: 'SharkNinja',
+    monogram: 'SN',
     location: 'Massachusetts',
     start: '2025-01-01',
     end: '2025-07-01',
@@ -79,7 +84,7 @@ export const experience: Entry[] = [
   },
 ];
 
-export const education: Entry[] = [
+const educationPhd: Entry[] = [
   {
     title: 'PhD Electrical Engineering',
     org: 'Arizona State University',
@@ -108,6 +113,29 @@ export const education: Entry[] = [
     end: '2023-12-01',
   },
 ];
+
+const gradResearchMain: Entry = { ...experiencePhd[0], end: '2026-12-01' };
+
+export const versions = {
+  main: {
+    base: '/',
+    intro: "Welcome to my portfolio! I'm Maxime, a robotics and machine learning engineer with an MS from Arizona State University 🔱.",
+    bio: 'Maxime Zand is a robotics and machine learning engineer with an MS in Robotics and Autonomous Systems from Arizona State University. His research interests include robotic planning and perception, autonomous vehicles, and machine learning applications in robotics.',
+    experience: [gradResearchMain, ...experiencePhd.slice(1)],
+    education: educationPhd.filter((e) => !e.title.startsWith('PhD')),
+    noindex: false,
+  },
+  phd: {
+    base: '/phd/',
+    intro: "Welcome to my portfolio! I'm Maxime, a PhD student in Electrical Engineering at Arizona State University 🔱.",
+    bio: 'Maxime Zand is a PhD student in Electrical Engineering at Arizona State University. His research interests include robotic planning and perception, autonomous vehicles, and machine learning applications in robotics.',
+    experience: experiencePhd,
+    education: educationPhd,
+    noindex: true,
+  },
+};
+
+export type Version = keyof typeof versions;
 
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 

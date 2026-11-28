@@ -1,4 +1,5 @@
 ---
+// Resumé timeline. Each entry's organization tile (logo or monogram) is the node on the line.
 import asu from '../assets/asu.svg';
 import { monthYear, type Entry } from '../data/site';
 
@@ -7,6 +8,14 @@ interface Props {
 }
 
 const { entries } = Astro.props;
+
+const initials = (org: string) =>
+  org
+    .split(/[\s,]+/)
+    .filter((w) => /^[A-Z]/.test(w))
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join('');
 ---
 
 <ol class="timeline">
@@ -16,12 +25,14 @@ const { entries } = Astro.props;
         <p class="dates">
           {monthYear(e.start)} – {e.end ? monthYear(e.end) : 'Present'}
         </p>
+        <div class="rail" aria-hidden="true">
+          <span class:list={['tile', { logo: e.asu }]}>
+            {e.asu ? <img src={asu.src} alt="" width="34" height="26" /> : <span class="monogram">{e.monogram ?? initials(e.org)}</span>}
+          </span>
+        </div>
         <div class="detail">
           <h3>{e.title}</h3>
-          <p class="org">
-            {e.asu && <img src={asu.src} alt="" width="24" height="18" class="logo" />}
-            <span>{e.org}</span>
-          </p>
+          <p class="org">{e.org}</p>
           <p class="location">{e.location}</p>
           {e.bullets && e.bullets.length > 0 && (
             <ul class="bullets">
@@ -38,6 +49,7 @@ const { entries } = Astro.props;
 
 <style>
   .timeline {
+    --tile: 2.75rem;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -45,50 +57,74 @@ const { entries } = Astro.props;
 
   .entry {
     display: grid;
-    grid-template-columns: 11rem minmax(0, 1fr);
-    gap: 1.5rem;
+    grid-template-columns: 10rem var(--tile) minmax(0, 1fr);
+    grid-template-areas: 'dates rail detail';
+    column-gap: 1.25rem;
   }
 
   .dates {
+    grid-area: dates;
     font-size: var(--step--1);
     color: var(--muted);
-    padding-top: 0.2rem;
     text-align: right;
+    padding-top: 0.7rem;
+  }
+
+  /* The line runs through the middle of the tiles and stops at the last one. */
+  .rail {
+    grid-area: rail;
+    position: relative;
+  }
+
+  .rail::before {
+    content: '';
+    position: absolute;
+    left: calc(50% - 0.75px);
+    top: 0;
+    bottom: 0;
+    width: 1.5px;
+    background: var(--rule-strong);
+  }
+
+  .entry:last-child .rail::before {
+    bottom: auto;
+    height: var(--tile);
+  }
+
+  .tile {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--tile);
+    height: var(--tile);
+    background: var(--tile-bg);
+    border: 1.5px solid var(--rule-strong);
+  }
+
+  .tile img {
+    width: 2.1rem;
+    height: auto;
+  }
+
+  .monogram {
+    font-weight: 700;
+    font-size: 0.9375rem;
+    letter-spacing: 0.02em;
+    color: var(--tile-ink);
   }
 
   .detail {
-    position: relative;
-    padding: 0 0 2.25rem 1.5rem;
-    border-left: 1.5px solid var(--rule-strong);
-    max-width: calc(var(--measure) + 1.5rem);
-  }
-
-  .detail::before {
-    content: '';
-    position: absolute;
-    left: -6px;
-    top: 0.45rem;
-    width: 9px;
-    height: 9px;
-    background: var(--paper);
-    border: 1.5px solid var(--ink);
+    grid-area: detail;
+    padding: 0.45rem 0 2.5rem;
+    max-width: var(--measure);
   }
 
   .entry:last-child .detail {
-    padding-bottom: 0.5rem;
+    padding-bottom: 0.25rem;
   }
 
   .org {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
     margin-top: 0.3rem;
-  }
-
-  .logo {
-    flex: none;
-    width: 24px;
-    height: auto;
   }
 
   .location {
@@ -105,16 +141,29 @@ const { entries } = Astro.props;
   }
 
   @media (max-width: 40rem) {
+    .timeline {
+      --tile: 2.5rem;
+    }
+
     .entry {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0.25rem;
+      grid-template-columns: var(--tile) minmax(0, 1fr);
+      grid-template-areas:
+        'rail dates'
+        'rail detail';
+      column-gap: 1rem;
+    }
+
+    .rail {
+      grid-row: 1 / span 2;
     }
 
     .dates {
       text-align: left;
-      padding-left: 1.5rem;
-      border-left: 1.5px solid var(--rule-strong);
-      margin: 0;
+      padding-top: 0.15rem;
+    }
+
+    .detail {
+      padding-top: 0.1rem;
     }
   }
 </style>

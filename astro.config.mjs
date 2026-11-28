@@ -5,5 +5,6 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://maxzand.github.io',
   trailingSlash: 'always',
-  integrations: [sitemap()],
+  // The /phd/ version is reachable by link but kept out of the sitemap and search results.
+  integrations: [sitemap({ filter: (page) => !page.includes('/phd/') })],
 });

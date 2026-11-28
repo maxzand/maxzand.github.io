@@ -16,7 +16,7 @@ const { title, summary, date, tags, image, alt, link, linkLabel } = project.data
 ---
 
 <Base title={title} description={summary}>
-  <p class="back"><a href="/#projects">All projects</a></p>
+  <p class="back"><a href="/#projects" id="back-link">All projects</a></p>
 
   <TitleBlock heading="h1" title={title} date={date} tags={tags} link={link} linkLabel={linkLabel} />
 
@@ -31,6 +31,16 @@ const { title, summary, date, tags, image, alt, link, linkLabel } = project.data
 
   {link && <p class="cta"><a class="button" href={link}>{linkCta(linkLabel)}</a></p>}
 </Base>
+
+<script>
+  // Send visitors who came from the PhD version back to it.
+  try {
+    const from = new URL(document.referrer);
+    if (from.origin === location.origin && from.pathname.startsWith('/phd/')) {
+      document.getElementById('back-link')?.setAttribute('href', '/phd/#projects');
+    }
+  } catch (e) {}
+</script>
 
 <style>
   .back {

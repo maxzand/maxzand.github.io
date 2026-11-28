@@ -9,6 +9,8 @@
   --muted: #5b655d;
   --rule: #c3cfba;
   --rule-strong: #8b9c80;
+  --tile-bg: #ffffff;
+  --tile-ink: #213c8f;
 
   --measure: 68ch;
   --page: 60rem;
@@ -34,6 +36,9 @@
   --muted: #9aa69c;
   --rule: #344036;
   --rule-strong: #56665a;
+  /* Tiles stay light in dark mode so the ASU maroon and gold keep their contrast. */
+  --tile-bg: #e4ebdf;
+  --tile-ink: #213c8f;
   color-scheme: dark;
 }
 
