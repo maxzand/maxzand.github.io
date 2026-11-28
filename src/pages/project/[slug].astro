@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import TitleBlock from '../../components/TitleBlock.astro';
+import { linkCta } from '../../data/site';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const { title, summary, date, tags, image, alt, link, linkLabel } = project.data;
+---
+
+<Base title={title} description={summary}>
+  <p class="back"><a href="/#projects">All projects</a></p>
+
+  <TitleBlock heading="h1" title={title} date={date} tags={tags} link={link} linkLabel={linkLabel} />
+
+  <figure class="plate figure">
+    <Image src={image} alt={alt} widths={[640, 960, 1400]} sizes="(min-width: 60rem) 56rem, 100vw" loading="eager" />
+  </figure>
+
+  <div class="prose">
+    <p>{summary}</p>
+    <Content />
+  </div>
+
+  {link && <p class="cta"><a class="button" href={link}>{linkCta(linkLabel)}</a></p>}
+</Base>
+
+<style>
+  .back {
+    margin-bottom: 1.25rem;
+    font-size: var(--step--1);
+  }
+
+  .figure {
+    margin: 1.75rem 0;
+  }
+
+  .figure :global(img) {
+    width: 100%;
+    max-height: 34rem;
+    object-fit: contain;
+  }
+
+  .prose {
+    max-width: var(--measure);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .cta {
+    margin-top: 2rem;
+  }
+</style>

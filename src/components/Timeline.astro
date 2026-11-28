@@ -1,0 +1,120 @@
+---
+import asu from '../assets/asu.svg';
+import { monthYear, type Entry } from '../data/site';
+
+interface Props {
+  entries: Entry[];
+}
+
+const { entries } = Astro.props;
+---
+
+<ol class="timeline">
+  {
+    entries.map((e) => (
+      <li class="entry">
+        <p class="dates">
+          {monthYear(e.start)} – {e.end ? monthYear(e.end) : 'Present'}
+        </p>
+        <div class="detail">
+          <h3>{e.title}</h3>
+          <p class="org">
+            {e.asu && <img src={asu.src} alt="" width="24" height="18" class="logo" />}
+            <span>{e.org}</span>
+          </p>
+          <p class="location">{e.location}</p>
+          {e.bullets && e.bullets.length > 0 && (
+            <ul class="bullets">
+              {e.bullets.map((b) => (
+                <li>{b}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .entry {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .dates {
+    font-size: var(--step--1);
+    color: var(--muted);
+    padding-top: 0.2rem;
+    text-align: right;
+  }
+
+  .detail {
+    position: relative;
+    padding: 0 0 2.25rem 1.5rem;
+    border-left: 1.5px solid var(--rule-strong);
+    max-width: calc(var(--measure) + 1.5rem);
+  }
+
+  .detail::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: 0.45rem;
+    width: 9px;
+    height: 9px;
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+  }
+
+  .entry:last-child .detail {
+    padding-bottom: 0.5rem;
+  }
+
+  .org {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.3rem;
+  }
+
+  .logo {
+    flex: none;
+    width: 24px;
+    height: auto;
+  }
+
+  .location {
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+
+  .bullets {
+    margin: 0.75rem 0 0;
+    padding-left: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  @media (max-width: 40rem) {
+    .entry {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.25rem;
+    }
+
+    .dates {
+      text-align: left;
+      padding-left: 1.5rem;
+      border-left: 1.5px solid var(--rule-strong);
+      margin: 0;
+    }
+  }
+</style>

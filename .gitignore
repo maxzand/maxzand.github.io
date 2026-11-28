@@ -1,7 +1,17 @@
-# IDEs
-.idea/
+# Build output
+dist/
+.astro/
 
-# Hugo
-resources/
-public/
-assets/jsconfig.json
+# Dependencies
+node_modules/
+
+# Logs and environment
+npm-debug.log*
+.env
+.env.*
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
