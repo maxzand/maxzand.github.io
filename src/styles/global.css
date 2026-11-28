@@ -146,13 +146,6 @@ p {
   top: 0.75rem;
 }
 
-/* A mounted print: used for photos and figures. */
-.plate {
-  background: var(--plate);
-  border: 1px solid var(--rule);
-  padding: 0.5rem;
-}
-
 .button {
   display: inline-block;
   font: inherit;

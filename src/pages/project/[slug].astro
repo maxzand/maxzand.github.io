@@ -20,7 +20,7 @@ const { title, summary, date, tags, image, alt, link, linkLabel } = project.data
 
   <TitleBlock heading="h1" title={title} date={date} tags={tags} link={link} linkLabel={linkLabel} />
 
-  <figure class="plate figure">
+  <figure class="figure">
     <Image src={image} alt={alt} widths={[640, 960, 1400]} sizes="(min-width: 60rem) 56rem, 100vw" loading="eager" />
   </figure>
 
@@ -56,6 +56,7 @@ const { title, summary, date, tags, image, alt, link, linkLabel } = project.data
     width: 100%;
     max-height: 34rem;
     object-fit: contain;
+    object-position: left top;
   }
 
   .prose {

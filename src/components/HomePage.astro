@@ -18,7 +18,7 @@ const filters = [['*', 'All'], ...Object.entries(disciplines)] as [string, strin
 
 <Base base={v.base} noindex={v.noindex}>
   <section class="hero" aria-labelledby="hero-title">
-    <div class="plate avatar">
+    <div class="avatar">
       <Image src={avatar} alt="Portrait of Maxime Zand" width={180} height={180} densities={[1, 2]} loading="eager" />
     </div>
     <div class="intro">
@@ -52,7 +52,7 @@ const filters = [['*', 'All'], ...Object.entries(disciplines)] as [string, strin
       {
         projects.map((p) => (
           <li class="project" data-tags={p.data.tags.join(' ')}>
-            <a class="plate thumb" href={`/project/${p.id}/`} tabindex="-1" aria-hidden="true">
+            <a class="thumb" href={`/project/${p.id}/`} tabindex="-1" aria-hidden="true">
               <Image src={p.data.image} alt="" widths={[320, 640]} sizes="(min-width: 54rem) 18rem, 100vw" />
             </a>
             <div class="body">
@@ -190,8 +190,9 @@ const filters = [['*', 'All'], ...Object.entries(disciplines)] as [string, strin
 
   .thumb :global(img) {
     width: 100%;
-    aspect-ratio: 4 / 3;
+    max-height: 15rem;
     object-fit: contain;
+    object-position: left top;
   }
 
   .body {
